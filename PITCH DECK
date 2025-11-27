@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPONTRYX - We Make Brands</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 100px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: clamp(18px, 3vw, 28px);
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #fff;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            font-size: clamp(35px, 5vw, 60px);
+            font-weight: 900;
+            margin-bottom: 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* About Section */
+        .about {
+            background: #0a0a0a;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Why Marketing Matters */
+        .why-matters {
+            background: #000;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .reason-number {
+            font-size: 60px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .reason-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .reason-card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Case Studies */
+        .case-studies {
+            background: #0a0a0a;
+        }
+
+        .case-study-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .case-study {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 50px;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .case-study:hover::before {
+            opacity: 1;
+        }
+
+        .case-study.failure {
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .case-study.success {
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+
+        .case-label {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .failure .case-label {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .success .case-label {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .case-study h3 {
+            font-size: 42px;
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+
+        .case-points {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .case-points li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .case-points li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .failure .case-points li::before {
+            content: '✗';
+            color: #e74c3c;
+        }
+
+        .success .case-points li::before {
+            content: '✓';
+            color: #2ecc71;
+        }
+
+        .case-quote {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid;
+            font-style: italic;
+            font-size: 16px;
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        .failure .case-quote {
+            border-color: #e74c3c;
+        }
+
+        .success .case-quote {
+            border-color: #2ecc71;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            padding: 100px 5%;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(30px, 5vw, 50px);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .cta-section p {
+            font-size: clamp(18px, 3vw, 24px);
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-section .cta-button {
+            background: #000;
+            color: #fff;
+        }
+
+        .cta-section .cta-button:hover {
+            background: #fff;
+            color: #667eea;
+        }
+
+        /* Services */
+        .services {
+            background: #000;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .service-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* Products Grid */
+        .products {
+            background: #0a0a0a;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-item {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .product-item:hover {
+            background: rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        /* Contact */
+        .contact {
+            background: #000;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #764ba2;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: #666;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-content,
+            .case-study-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SPONTRYX</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#cases">Case Studies</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>WE MAKE BRANDS</h1>
+            <p>Building strong brands, creating engaging content,<br>executing data-driven strategies</p>
+            <a href="#contact" class="cta-button">Let's Build Together</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About SPONTRYX</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Who We Are</h3>
+                <p>We help businesses grow by building strong brands, creating engaging digital content, and executing data-driven marketing strategies.</p>
+                <p>From branding to social media management, performance advertising, and creative design — we're your complete growth partner.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <h4>100+</h4>
+                    <p>Projects Delivered</p>
+                </div>
+                <div class="stat-box">
+                    <h4>50+</h4>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-box">
+                    <h4>3X</h4>
+                    <p>Average ROI</p>
+                </div>
+                <div class="stat-box">
+                    <h4>24/7</h4>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Marketing Matters -->
+    <section class="why-matters" id="why">
+        <h2 class="section-title">Why Marketing Matters</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <div class="reason-number">01</div>
+                <h3>Visibility & Brand Awareness</h3>
+                <p>Digital marketing helps businesses appear where their customers are — online — increasing reach, recognition, and trust.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-number">02</div>
+                <h3>Targeted Leads & Higher Sales</h3>
+                <p>It allows businesses to target the right audience based on interests, location, and behavior, leading to more qualified leads and greater revenue.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-number">03</div>
+                <h3>Measurable & Cost-Efficient Growth</h3>
+                <p>Every campaign can be tracked and optimized in real time, ensuring smarter spending, better ROI, and consistent business growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies" id="cases">
+        <h2 class="section-title">Learn From The Best (And Worst)</h2>
+        <div class="case-study-container">
+            <!-- Nokia - Failure Case -->
+            <div class="case-study failure">
+                <span class="case-label">⚠️ Warning: What NOT To Do</span>
+                <h3>NOKIA</h3>
+                <ul class="case-points">
+                    <li><strong>Lack of Innovation & Slow Adaptation</strong><br>Failed to recognize smartphone revolution and stuck with outdated technology</li>
+                    <li><strong>Overconfidence in Market Leadership</strong><br>Believed their brand was unbeatable and ignored emerging competition</li>
+                    <li><strong>Delayed Response to Competition</strong><br>By the time they reacted to iPhone and Android, it was too late</li>
+                </ul>
+                <div class="case-quote">
+                    "We didn't do anything wrong, but somehow, we lost." — Nokia CEO at final press conference
+                </div>
+                <div class="case-quote" style="margin-top: 15px; background: rgba(231, 76, 60, 0.1);">
+                    <strong>The Result:</strong> From 50% market share to bankruptcy. All because they ignored marketing trends and customer needs.
+                </div>
+            </div>
+
+            <!-- Apple - Success Case -->
+            <div class="case-study success">
+                <span class="case-label">✓ Success Story</span>
+                <h3>APPLE</h3>
+                <ul class="case-points">
+                    <li><strong>Relentless Focus on Innovation</strong><br>Constantly pushing boundaries and creating products people didn't know they needed</li>
+                    <li><strong>Customer-Centric Design Philosophy</strong><br>Every decision made with user experience as the top priority</li>
+                    <li><strong>Powerful Brand Positioning & Marketing</strong><br>Created an aspirational lifestyle brand, not just a tech company</li>
+                </ul>
+                <div class="case-quote">
+                    "People don't know what they want until you show it to them." — Steve Jobs
+                </div>
+                <div class="case-quote" style="margin-top: 15px; background: rgba(46, 204, 113, 0.1);">
+                    <strong>The Result:</strong> From near-bankruptcy to world's most valuable company. All powered by brilliant branding and marketing.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section" style="margin-top: 80px; border-radius: 30px; max-width: 1200px; margin-left: auto; margin-right: auto;">
+            <h2>"Don't be that guy who shows up late saying,<br>'Should've done it earlier.'</h2>
+            <p style="font-size: 28px; font-weight: 700;">Lock in today."</p>
+            <a href="#contact" class="cta-button">Start Your Success Story</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h4>🎨 Brand Identity Design</h4>
+            </div>
+            <div class="service-card">
+                <h4>📱 Social Media Management</h4>
+            </div>
+            <div class="service-card">
+                <h4>📈 Performance Marketing</h4>
+            </div>
+            <div class="service-card">
+                <h4>✍️ Content Creation</h4>
+            </div>
+            <div class="service-card">
+                <h4>🎯 Digital Strategy</h4>
+            </div>
+            <div class="service-card">
+                <h4>📊 Analytics & Reporting</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products">
+        <h2 class="section-title">Branding Products</h2>
+        <div class="products-grid">
+            <div class="product-item">Visiting Cards</div>
+            <div class="product-item">Letterheads & Envelopes</div>
+            <div class="product-item">Brochures & Flyers</div>
+            <div class="product-item">Posters & Banners</div>
+            <div class="product-item">Standee / Roll-Up Stands</div>
+            <div class="product-item">Pamphlets & Catalogues</div>
+            <div class="product-item">Lanyards & ID Cards</div>
+            <div class="product-item">Badges & Tags</div>
+            <div class="product-item">Certificates & Passes</div>
+            <div class="product-item">Event Backdrops & Flex</div>
+            <div class="product-item">T-Shirts & Hoodies</div>
+            <div class="product-item">Caps & Mugs</div>
+            <div class="product-item">Pens & Notebooks</div>
+            <div class="product-item">Keychains</div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's Build the Future Together</h2>
+        <div class="contact-info">
+            <h3>Ready to Transform Your Brand?</h3>
+            <p style="color: #ccc; margin: 20px 0;">Get in touch with us today and let's create something amazing together.</p>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <strong>Email:</strong><br>
+                    <a href="mailto:contact@spontryx.com">contact@spontryx.com</a><br>
+                    <a href="mailto:spontryx@gmail.com">spontryx@gmail.com</a>
+                </div>
+            </div>
+            <a href="mailto:contact@spontryx.com" class="cta-button" style="margin-top: 40px;">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 SPONTRYX. All rights reserved. | We Make Brands</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reason-card, .case-study, .service-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
